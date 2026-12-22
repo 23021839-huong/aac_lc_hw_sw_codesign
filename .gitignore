@@ -1,0 +1,6 @@
+/*.log
+/input/
+/install/
+/out/**
+!/out/**
+!/out/**/*_all.csv

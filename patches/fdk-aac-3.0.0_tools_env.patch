@@ -1,0 +1,137 @@
+=============================================================================
+ fdk-aac-3.0.0_tools_env.patch  -  Patch của dự án AAC cho FDK-AAC v3.0.0
+=============================================================================
+ MỤC ĐÍCH
+   FDK-AAC không có tùy chọn (API hay dòng lệnh) để bật/tắt TNS, PNS,
+   Intensity Stereo, M/S và block switching: các giá trị này bị gán cứng
+   trong code. Patch này cho phép bật/tắt chúng bằng BIẾN MÔI TRƯỜNG để
+   khảo sát ảnh hưởng của từng tool.
+
+ BIẾN MÔI TRƯỜNG (không đặt biến nào = giống hệt bản gốc, bit-exact)
+   FDK_USE_TNS=0    tắt TNS          (lưu ý: FDK tự tắt luôn PNS khi tắt TNS)
+   FDK_USE_PNS=0    tắt PNS
+   FDK_USE_IS=0     tắt Intensity Stereo
+   FDK_USE_MS=0     tắt M/S Stereo
+   FDK_LONG_ONLY=1  chỉ dùng block dài (tắt block switching)
+   Ví dụ:  FDK_USE_TNS=0 aac-enc -t 2 -r 96000 in.wav out.aac
+
+ FILE BỊ SỬA (chỉ 2 file, mọi chỗ sửa đều nằm giữa
+ "[PATCH DỰ ÁN AAC]" ... "[HẾT PATCH]")
+   1. cpp/libAACenc/src/aacenc.cpp
+        - thêm hàm doc_bien_moi_truong()
+        - hàm FDKaacEnc_AacInitDefaultConfig(): useTns/usePns/useIS/useMS
+          đọc từ biến môi trường thay vì gán cứng = 1
+   2. cpp/libAACenc/src/block_switch.cpp
+        - thêm hàm chi_dung_block_dai()
+        - hàm FDKaacEnc_BlockSwitching(): ép attack = FALSE khi FDK_LONG_ONLY=1
+
+ CÁCH ÁP PATCH (build_all.sh tự làm bước này)
+   tar xzf fdk-aac-3.0.0.tar.gz
+   patch -d fdk-aac-3.0.0 -p1 < fdk-aac-3.0.0_tools_env.patch
+
+ CÁCH ĐỌC FILE NÀY
+   Dòng "---" / "+++" : tên file gốc / file đã sửa
+   Dòng "@@ ... @@"   : vị trí (số dòng) của đoạn sửa
+   Dòng bắt đầu "-"   : dòng bị XÓA khỏi code gốc
+   Dòng bắt đầu "+"   : dòng được THÊM vào
+   Dòng bắt đầu " "   : dòng giữ nguyên (để patch biết chỗ cần sửa)
+   (Phần chú thích này nằm trước dòng "diff" đầu tiên nên lệnh patch bỏ qua.)
+=============================================================================
+
+diff -ruN fdk-aac-3.0.0.orig/cpp/libAACenc/src/aacenc.cpp fdk-aac-3.0.0/cpp/libAACenc/src/aacenc.cpp
+--- fdk-aac-3.0.0.orig/cpp/libAACenc/src/aacenc.cpp	2026-10-11 10:34:22.000000000 +0000
++++ fdk-aac-3.0.0/cpp/libAACenc/src/aacenc.cpp	2026-12-21 08:39:51.333785563 +0000
+@@ -114,6 +114,20 @@
+ 
+ #include "genericStds.h"
+ 
++/* ===== [PATCH DỰ ÁN AAC] Bật/tắt tool qua biến môi trường ================
++ * Đọc biến môi trường tên `ten`:
++ *   - không đặt biến (hoặc để trống)  -> trả về `mac_dinh`
++ *   - có đặt biến                      -> trả về số nguyên của nó (0 = tắt)
++ * Ví dụ:  FDK_USE_TNS=0 aac-enc ...   -> tắt TNS cho riêng lần chạy này.
++ * ======================================================================== */
++#include <stdlib.h> /* getenv, atoi */
++static INT doc_bien_moi_truong(const char *ten, INT mac_dinh) {
++  const char *gia_tri = getenv(ten);
++  if (gia_tri == NULL || gia_tri[0] == '\0') return mac_dinh;
++  return (INT)atoi(gia_tri);
++}
++/* ===== [HẾT PATCH] ======================================================= */
++
+ #define BITRES_MIN \
+   300 /* default threshold for using reduced/disabled bitres mode */
+ #define BITRES_MAX_LD 4000
+@@ -349,11 +363,23 @@
+   config->bitrateMode =
+       AACENC_BR_MODE_CBR;           /* set bitrate mode to constant bitrate */
+   config->bandWidth = 0;            /* get bandwidth from table */
+-  config->useTns = TNS_ENABLE_MASK; /* tns enabled completly */
+-  config->usePns =
+-      1; /* depending on channelBitrate this might be set to 0 later */
+-  config->useIS = 1;        /* Intensity Stereo Configuration */
+-  config->useMS = 1;        /* MS Stereo tool */
++  /* ===== [PATCH DỰ ÁN AAC] ==============================================
++   * Bản gốc gán cứng cả 4 tool = bật:
++   *   useTns = TNS_ENABLE_MASK;  usePns = 1;  useIS = 1;  useMS = 1;
++   * Sửa thành đọc từ biến môi trường, MẶC ĐỊNH = 1 (bật) nên khi không đặt
++   * biến nào thì kết quả giống hệt bản gốc.
++   *   FDK_USE_TNS=0 : tắt TNS (Temporal Noise Shaping)
++   *   FDK_USE_PNS=0 : tắt PNS (Perceptual Noise Substitution)
++   *   FDK_USE_IS=0  : tắt Intensity Stereo
++   *   FDK_USE_MS=0  : tắt Mid/Side Stereo
++   * Lưu ý: FDK tự tắt PNS khi TNS tắt hoặc khi bitrate cao
++   *        (xem aacenc_lib.cpp, đoạn "hAacConfig->usePns = 0").
++   * ===================================================================== */
++  config->useTns = doc_bien_moi_truong("FDK_USE_TNS", 1) ? TNS_ENABLE_MASK : 0;
++  config->usePns = doc_bien_moi_truong("FDK_USE_PNS", 1);
++  config->useIS = doc_bien_moi_truong("FDK_USE_IS", 1);
++  config->useMS = doc_bien_moi_truong("FDK_USE_MS", 1);
++  /* ===== [HẾT PATCH] ==================================================== */
+   config->framelength = -1; /* Framesize not configured */
+   config->syntaxFlags = 0;  /* default syntax with no specialities */
+   config->epConfig = -1;    /* no ER syntax -> no additional error protection */
+diff -ruN fdk-aac-3.0.0.orig/cpp/libAACenc/src/block_switch.cpp fdk-aac-3.0.0/cpp/libAACenc/src/block_switch.cpp
+--- fdk-aac-3.0.0.orig/cpp/libAACenc/src/block_switch.cpp	2026-10-11 10:34:22.000000000 +0000
++++ fdk-aac-3.0.0/cpp/libAACenc/src/block_switch.cpp	2026-12-21 08:39:51.333950949 +0000
+@@ -105,6 +105,22 @@
+ #include "block_switch.h"
+ #include "genericStds.h"
+ 
++/* ===== [PATCH DỰ ÁN AAC] Chỉ dùng block dài ==============================
++ * Đặt biến môi trường FDK_LONG_ONLY=1 -> encoder không bao giờ chuyển sang
++ * block ngắn (tắt block switching). Không đặt -> giống bản gốc.
++ * Biến chỉ đọc 1 lần (lần gọi đầu tiên), các lần sau dùng lại kết quả.
++ * ======================================================================== */
++#include <stdlib.h> /* getenv, atoi */
++static int chi_dung_block_dai(void) {
++  static int da_doc = -1; /* -1 = chưa đọc biến */
++  if (da_doc < 0) {
++    const char *gia_tri = getenv("FDK_LONG_ONLY");
++    da_doc = (gia_tri != NULL && atoi(gia_tri) != 0) ? 1 : 0;
++  }
++  return da_doc;
++}
++/* ===== [HẾT PATCH] ======================================================= */
++
+ #define LOWOV_WINDOW _LOWOV_WINDOW
+ 
+ /**************** internal function prototypes ***********/
+@@ -311,6 +327,17 @@
+ 
+   if (enMax < minAttackNrg) blockSwitchingControl->attack = FALSE;
+ 
++  /* ===== [PATCH DỰ ÁN AAC] ==============================================
++   * Đến đây encoder đã quyết định frame này có "attack" (tín hiệu tăng đột
++   * ngột -> cần block ngắn) hay không. Nếu FDK_LONG_ONLY=1 thì ép kết quả
++   * về "không có attack" cho cả frame này và frame trước -> luôn block dài.
++   * ===================================================================== */
++  if (chi_dung_block_dai()) {
++    blockSwitchingControl->attack = FALSE;
++    blockSwitchingControl->lastattack = FALSE;
++  }
++  /* ===== [HẾT PATCH] ==================================================== */
++
+   /* Check if attack spreads over frame border */
+   if ((blockSwitchingControl->attack == FALSE) &&
+       (blockSwitchingControl->lastattack == TRUE)) {
