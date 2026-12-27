@@ -1,0 +1,9 @@
+# Tue Dec 15 04:08:57 +07 2026 resampler=swr
+sqam_raw/21.flac -> wav48k/sqam_21_48k.wav  (48000,2, 36.000000 s)
+sqam_raw/27.flac -> wav48k/sqam_27_48k.wav  (48000,2, 20.000000 s)
+sqam_raw/35.flac -> wav48k/sqam_35_48k.wav  (48000,2, 59.000000 s)
+sqam_raw/40.flac -> wav48k/sqam_40_48k.wav  (48000,2, 53.000000 s)
+sqam_raw/44.flac -> wav48k/sqam_44_48k.wav  (48000,2, 28.000000 s)
+sqam_raw/48.flac -> wav48k/sqam_48_48k.wav  (48000,2, 28.000000 s)
+sqam_raw/49.flac -> wav48k/sqam_49_48k.wav  (48000,2, 23.000000 s)
+sqam_raw/50.flac -> wav48k/sqam_50_48k.wav  (48000,2, 22.000000 s)

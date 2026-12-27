@@ -1,0 +1,16 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798094233" />
+    <testcase name="mdct_01_single_long_frame" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="291" time="2.0897305011749268" sim_time_ns="146665.0" ratio_time="70183.69111114534" />
+    <testcase name="mdct_03_every_transition" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="300" time="134.21152448654175" sim_time_ns="9607855.0" ratio_time="71587.406795036" />
+    <testcase name="mdct_04_channels_do_not_mix" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="318" time="122.31981706619263" sim_time_ns="8719355.0" ratio_time="71283.25735871216" />
+    <testcase name="mdct_05_extreme_input" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="339" time="218.72467637062073" sim_time_ns="15718355.0" ratio_time="71863.65645075108" />
+    <testcase name="mdct_06a_gaps_and_random_reads" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="366" time="15.905828952789307" sim_time_ns="946265.0" ratio_time="59491.71230299565" />
+    <testcase name="mdct_06b_inputs_toggle_while_busy" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="380" time="33.890506744384766" sim_time_ns="1164355.0" ratio_time="34356.37622010238" />
+    <testcase name="mdct_06c_reset_at_any_time" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="394" time="109.69062805175781" sim_time_ns="7703925.0" ratio_time="70233.21077498875" />
+    <testcase name="mdct_06d_clear_history" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="425" time="33.08817434310913" sim_time_ns="2346135.0" ratio_time="70905.54394665781" />
+    <testcase name="mdct_06e_read_while_loading" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="457" time="11.0329749584198" sim_time_ns="749305.0" ratio_time="67915.04583522769" />
+    <testcase name="mdct_07_real_audio" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="482" time="410.33756971359253" sim_time_ns="29177795.0" ratio_time="71106.80852441935" />
+    <testcase name="mdct_08_random_soak" classname="test_mdct_core" file="/home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/tb/cocotb/test_mdct_core.py" lineno="510" time="453.6827781200409" sim_time_ns="29645065.0" ratio_time="65343.15700243783" />
+  </testsuite>
+</testsuites>

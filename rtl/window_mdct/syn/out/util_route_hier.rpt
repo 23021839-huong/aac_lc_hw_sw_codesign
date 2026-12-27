@@ -1,0 +1,46 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec 24 11:58:06 2026
+| Host         : edu02 running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Command      : report_utilization -hierarchical -file /home/userdata/k68D/huongnv_68d/my_workspace/AAC/rtl/window_mdct/syn/out/util_route_hier.rpt
+| Design       : mdct_core
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|         Instance        |               Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| mdct_core               |                             (top) |       3217 |       3217 |       0 |    0 | 1734 |     10 |      0 |         27 |
+|   (mdct_core)           |                             (top) |          0 |          0 |       0 |    0 |  290 |      0 |      0 |          0 |
+|   u_control             |                      mdct_control |         97 |         97 |       0 |    0 |   43 |      0 |      0 |          0 |
+|   u_dct4_post           |                    mdct_dct4_post |        805 |        805 |       0 |    0 |  231 |      1 |      0 |          8 |
+|     (u_dct4_post)       |                    mdct_dct4_post |        610 |        610 |       0 |    0 |  231 |      0 |      0 |          8 |
+|     u_bin_memory        |             mdct_fft_cache_memory |         80 |         80 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     u_post_rotation_rom | mdct_rotation_rom__parameterized0 |        120 |        120 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   u_dct4_pre            |                     mdct_dct4_pre |        415 |        415 |       0 |    0 |  135 |      2 |      0 |          8 |
+|     (u_dct4_pre)        |                     mdct_dct4_pre |        371 |        371 |       0 |    0 |  135 |      0 |      0 |          8 |
+|     u_pre_rotation_rom  |                 mdct_rotation_rom |         27 |         27 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   u_fft                 |                   fft_radix2_core |       1183 |       1183 |       0 |    0 |  788 |      4 |      0 |          8 |
+|     u_memory            |                 fft_radix2_memory |        292 |        292 |       0 |    0 |    5 |      4 |      0 |          0 |
+|     u_addr_gen          |               fft_radix2_addr_gen |        144 |        144 |       0 |    0 |   38 |      0 |      0 |          0 |
+|     u_butterfly         |              fft_radix2_butterfly |        631 |        631 |       0 |    0 |  688 |      0 |      0 |          8 |
+|     u_control           |                fft_radix2_control |        129 |        129 |       0 |    0 |   25 |      0 |      0 |          0 |
+|   u_window_fold         |                  mdct_window_fold |        721 |        721 |       0 |    0 |  245 |      0 |      0 |          3 |
+|     (u_window_fold)     |                  mdct_window_fold |        229 |        229 |       0 |    0 |  216 |      0 |      0 |          3 |
+|     u_window_rom        |                   mdct_window_rom |        493 |        493 |       0 |    0 |   29 |      0 |      0 |          0 |
++-------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

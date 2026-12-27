@@ -1,0 +1,29 @@
+SUMMARY mdct_core, xc7z020clg400-1, clock 10.000 ns
+WNS (setup): 0.746 ns
+WHS (hold) : 0.093 ns
+Fmax       : 108.1 MHz
+Worst from : u_window_fold/fl_r_reg[7]/C
+Worst to   : u_window_fold/request_origin_a_r_reg[10]/D
+Logic lvls : 13
+| Slice LUTs              | 3217 |     0 |          0 |     53200 |  6.05 |
+| Slice Registers         | 1734 |     0 |          0 |    106400 |  1.63 |
+| Slice Registers                            | 1734 |     0 |          0 |    106400 |  1.63 |
+| Block RAM Tile    |   10 |     0 |          0 |       140 |  7.14 |
+| DSPs           |   27 |     0 |          0 |       220 | 12.27 |
+Worst setup path into each block:
+  u_window_fold      slack   0.746 ns, levels 13
+      u_window_fold/fl_r_reg[7]/C -> u_window_fold/request_origin_a_r_reg[10]/D
+  u_dct4_post        slack   1.012 ns, levels 11
+      u_dct4_post/sample_number_r_reg[0]/C -> u_dct4_post/coeff_sin_r_reg[6]/D
+  u_fft              slack   1.591 ns, levels  6
+      u_control/block_type_r_reg[1]/C -> u_fft/u_memory/bank0_reg_1/ADDRBWRADDR[5]
+  u_dct4_pre         slack   2.287 ns, levels  7
+      u_dct4_pre/load_count_r_reg[2]/C -> u_dct4_pre/fft_number_r_reg[0]_rep/CE
+  (top)              slack   3.283 ns, levels  5
+      u_control/block_type_r_reg[1]/C -> post_accept_count_r_reg[5]/CE
+  u_spectrum_memory  slack   3.630 ns, levels  3
+      u_control/block_type_r_reg[0]/C -> u_spectrum_memory/ram_reg/ADDRARDADDR[12]
+  u_pcm_memory       slack   4.391 ns, levels  4
+      u_window_fold/request_i_r_reg[0]/C -> u_pcm_memory/ram_reg_2/ADDRBWRADDR[12]
+  u_control          slack   4.826 ns, levels  3
+      u_control/loaded_count_r_reg[7]/C -> u_control/sub_index_r_reg[0]/CE
