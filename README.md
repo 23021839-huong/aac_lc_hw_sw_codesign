@@ -112,15 +112,6 @@ Số liệu đầy đủ nằm trong `out/`. Thời gian và bộ nhớ của FA
 
 ### b. Kiến trúc HW/SW codesign
 
-![Kiến trúc HW/SW đề xuất](docs/kien_truc_hw_sw.png)
-
-Trong hình, màu xanh lá là phần đã có, màu xanh dương là IP của Xilinx, màu trắng là phần sẽ làm mới hoặc mở rộng.
-
-| Phía | Nhiệm vụ |
-|---|---|
-| PS (phần mềm) | Đọc file WAV, gửi PCM và nhận frame, điều khiển IP, điều khiển bitrate (ABR), ghi file `.aac` |
-| PL (phần cứng) | Block switching, cửa sổ + MDCT, M/S và năng lượng băng tần, target + scalefactor, lượng tử hóa, Huffman, ghép bit và header ADTS |
-
 Trình tự xử lý một frame:
 
 1. PS ghi mức chất lượng (`QUALITY`) và gửi 1024 mẫu mới của mỗi kênh vào TX FIFO.
