@@ -61,3 +61,6 @@ bd_prj*/
 sim_prj*/
 out_sys*/
 /window_mdct/sim/
+sim_build*/
+*.so
+results*.xml
